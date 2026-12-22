@@ -1,0 +1,20 @@
+# CF Pages 캐시 규칙
+#
+# 🔴 왜 필요한가 (2026-08-07):
+#   배포를 해도 브라우저가 예전 HTML 을 그대로 들고 있으면 그 HTML 이 가리키는 **옛 JS·CSS** 를
+#   계속 쓴다. 그래서 "규제·조사 점이 안 보인다", "달력이 비어 있다" 처럼 코드는 고쳐졌는데
+#   화면만 옛것인 상태가 생긴다(같은 증상을 dev 서버에서도 실측했다).
+#
+#   HTML 은 매번 서버에 물어보게 하고(no-cache), 파일이름에 해시가 붙는 정적자산만 영구 캐시한다.
+#   no-cache 는 "받지 마라"가 아니라 "쓰기 전에 바뀌었는지 물어봐라" 다 — 안 바뀌었으면 304 라 빠르다.
+
+/*
+  Cache-Control: no-cache
+
+# 이름에 해시가 들어가는 것들 — 내용이 바뀌면 이름이 바뀌므로 영구 캐시가 안전하다
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 🔴 컨설팅비 기준표 — 회원 카톡링크(demo-maps-nakchal.pages.dev)가 읽는다(2026-10-17). 공개 요율표라 이 파일만 연다
+/fee-basis.json
+  Access-Control-Allow-Origin: *
