@@ -1,7 +1,7 @@
 {
-  "name": "업무시스템",
-  "short_name": "업무시스템",
-  "description": "MJ 경매 업무 · 영수증 보관함",
+  "name": "Opsboard",
+  "short_name": "Opsboard",
+  "description": "운영 콘솔 데모",
   "lang": "ko",
   "start_url": "/",
   "scope": "/",
